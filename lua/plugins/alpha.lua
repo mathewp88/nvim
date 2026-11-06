@@ -31,7 +31,7 @@ local function configure()
 			{ type = "text", val = "Quick links", opts = { hl = "SpecialComment", position = "center" } },
 			{ type = "padding", val = 1 },
 			dashboard.button("f", "  Find file", ":lua require('fzf-lua').files() <CR>"),
-			dashboard.button("t", "  Find text", " :lua requwre('fzf-lua').live_grep() <CR>"),
+			dashboard.button("t", "  Find text", " :lua require('fzf-lua').live_grep() <CR>"),
 			dashboard.button("n", "  New file", ":ene <BAR> startinsert <CR>"),
 			dashboard.button("c", "  Configuration", ":e ~/.config/nvim/init.lua <CR>"),
 			dashboard.button("u", "  Update plugins", ":lua vim.pack.update()<CR>"),

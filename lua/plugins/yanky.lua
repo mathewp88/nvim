@@ -4,6 +4,11 @@ require("snacks").setup({
 	picker = {
 		enabled = true,
 	},
+	-- Inline images via the kitty graphics protocol (Ghostty). Works through tmux
+	-- (passthrough is enabled automatically) and over SSH. Non-PNG formats need ImageMagick.
+	image = {
+		enabled = true,
+	},
 })
 
 require("yanky").setup({

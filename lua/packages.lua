@@ -22,6 +22,7 @@ vim.api.nvim_create_autocmd("VimEnter", {
 				desc = "Undo tree",
 			})
 			require("plugins.misc")
+			require("plugins.markdown")
 		end)
 	end,
 })
