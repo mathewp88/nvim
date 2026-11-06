@@ -14,9 +14,11 @@ vim.api.nvim_create_autocmd("VimEnter", {
 		vim.schedule(function()
 			require("plugins.fzf")
 			require("plugins.yanky")
+			require("plugins.snacks")
 			require("plugins.treesitter")
 			require("plugins.lang")
 			require("plugins.completions")
+			require("plugins.clue")
 			vim.cmd.packadd("nvim.undotree")
 			vim.keymap.set("n", "<leader>u", "<cmd>Undotree<CR>", {
 				desc = "Undo tree",

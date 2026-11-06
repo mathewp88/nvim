@@ -10,6 +10,11 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		local client_id = ev.data.client_id
 		local client = vim.lsp.get_client_by_id(client_id)
 
+		-- ty provides hover
+		if client and client.name == "ruff" then
+			client.server_capabilities.hoverProvider = false
+		end
+
 		if client and client:supports_method("textDocument/completion") then
 			vim.lsp.completion.enable(true, client_id, ev.buf, {})
 		end
@@ -33,6 +38,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 vim.lsp.enable({
 	"lua_ls",
 	"ty",
+	"ruff",
 	"rust_analyzer",
 	"nixd",
 })

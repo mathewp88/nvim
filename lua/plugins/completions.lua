@@ -11,7 +11,13 @@ vim.pack.add({
 })
 
 require("mini.pairs").setup()
-require("mini.ai").setup()
+local ai = require("mini.ai")
+ai.setup({
+	custom_textobjects = {
+		F = ai.gen_spec.treesitter({ a = "@function.outer", i = "@function.inner" }),
+		c = ai.gen_spec.treesitter({ a = "@class.outer", i = "@class.inner" }),
+	},
+})
 require("mini.surround").setup()
 require("mini.jump").setup()
 vim.keymap.set("n", "<leader>E", require("mini.files").open)

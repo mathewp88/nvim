@@ -44,10 +44,7 @@ vim.opt.splitright = true
 -- Clipboard
 vim.opt.clipboard = "unnamedplus"
 
--- Over SSH (or with no display) there is no clipboard tool, so copy through the
--- terminal with OSC 52. Paste never queries the terminal (that triggers Ghostty's
--- "allow clipboard read?" prompt and stalls in tmux); it returns what was last
--- copied. Use the terminal's own paste (Ctrl-Shift-V) for text from outside nvim.
+-- No clipboard tool over SSH: copy via OSC 52; paste returns the last copy (querying the terminal prompts)
 if vim.env.SSH_TTY or vim.env.SSH_CONNECTION or not (vim.env.WAYLAND_DISPLAY or vim.env.DISPLAY) then
 	local osc52 = require("vim.ui.clipboard.osc52")
 	local last = { ["+"] = { { "" }, "v" }, ["*"] = { { "" }, "v" } }
